@@ -58,3 +58,51 @@ datos_avena <- data.frame(
   Tratamiento = as.factor(factor_B),     # Subparcela (Factor B)
   Rendimiento = rendimiento_avena        # Variable de respuesta
 )
+
+#Ahora se hara una función para poder graficar un factor u otro dependiendo del interés de cada caso.
+#########Gráfica de interacción Trat vs Semilla
+grafica_interaccion<-function(prefix,factor_A_name,factor_B_name,estimate,li,ls,factor_A,factor_B,Intervalo=TRUE,letras=NULL){
+  jpeg(file = paste0(prefix,"_medias_v",".jpeg"), width = 5.5*1200*num_aureo, height = 5.5*1200,
+          quality = 100, units = "px", res = 1200)
+  oldpar<-par(no.readonly=TRUE)
+  on.exit(par(oldpar))
+    par(mar=c(5,4.5,4,4),xpd=TRUE)
+    rule<-levels(factor_B)
+    colores <- palette.colors(length(rule), "Tableau 10")
+    ylim<-c(5 * floor(min(li) / 5), 5 * ceiling(max(ls) / 5))
+    delta<-seq(0,length.out=length(rule),by=0.1)
+    xlim<-c(1,length(rule)+delta[length(rule)])
+    plot(y=estimate[factor_B==rule[1]],x=seq_along(estimate[factor_B==rule[1]]), axes = FALSE, ylim=ylim, ylab=expression(Rendimiento~(bushels%.% acre^{-1})), xlab=factor_A_name,pch=18,col=colores[1],xlim=xlim)
+    axis(1,seq_along(estimate[factor_B==rule[1]])+mean(delta),factor_A[factor_B==rule[1]],las=1,cex.axis=0.9,tick=FALSE)
+    axis(2)
+    for (i in 2:length(rule)) points(y=estimate[factor_B==rule[i]],x=seq_along(estimate[factor_B==rule[i]])+delta[i],col=colores[i],pch=18)
+    if (Intervalo){
+      for (i in 1:length(rule)){
+        arrows (x0=seq_along(ls[factor_B==rule[i]])+delta[i] ,y0=ls[factor_B==rule[i]] , x1=seq_along(li[factor_B==rule[i]])+delta[i] , y1=li[factor_B==rule[i]] , angle = 90 , code = 3 ,col=colores[i],length = 0.05)
+        arrows ( x0=seq_along(ls[factor_B==rule[i]])+delta[i],y0=ls[factor_B==rule[i]] , x1=seq_along(li[factor_B==rule[i]])+delta[i] , y1=li[factor_B==rule[i]] , angle = 20 , code = 3 ,col=colores[i],length = 0.05)
+      }
+    }
+    if (!is.null(letras)){
+      posicion_x <-as.integer(factor_A) + delta[as.integer(factor_B)]
+      text(x = posicion_x,y = ls+1, labels = letras,cex=0.6,adj=0.5,col = "black")
+    }
+    legend(x=mean(xlim),y=ylim[2]+10,xjust = 0.5,legend = rule,title = factor_B_name,col = colores, pch = 18, bty = "n", pt.cex = 1.2, cex = 0.9,horiz=TRUE)
+  dev.off()
+}
+
+df<-descriptiva
+y<-"Rendimiento"
+trat<-"Tratamiento"
+grafica_interaccion(prefix="Todo_Tratamiento",
+                    factor_A_name="Tratamiento",factor_B_name="Semilla",
+                    estimate = df[[y]][, "MEAN"],li = df[[y]][, "LI"], ls = df[[y]][, "LS"],factor_A =df[["Tratamiento"]],
+                    factor_B=df[["Semilla"]])
+
+trat<-"Semilla"
+grafica_interaccion(prefix="Todo_Semilla",
+                    factor_B_name="Tratamiento",factor_A_name="Semilla",
+                    estimate = df[[y]][, "MEAN"],li = df[[y]][, "LI"], ls = df[[y]][, "LS"],factor_A =df[["Semilla"]],
+                    factor_B=df[["Tratamiento"]])
+
+
+
