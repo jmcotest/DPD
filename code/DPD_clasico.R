@@ -2,9 +2,9 @@ rm(list=ls(all=TRUE))
 library(writexl)
 #Generando estructuras de carpetas
 # Eliminar la carpeta salidas y todo su contenido
-if (dir.exists(file.path(".", "salidas"))) {
-  unlink(file.path(".", "salidas"), recursive = TRUE)
-}
+# if (dir.exists(file.path(".", "salidas"))) {
+#   unlink(file.path(".", "salidas"), recursive = TRUE)
+# }
 
 # Crear nuevamente las carpetas
 for (carpeta in c("graficos", "excel", "pdf", "html")) {
@@ -228,8 +228,6 @@ df_lsmeans <- as.data.frame(media)
 #######################################################
 # 2.1.4. Prueba de comparacion múltiple     #
 #Opcion 1: Usando la función TukeyHSD
-tukey <- TukeyHSD(aov(m), "Tratamiento")
-tukey
 
 library(multcomp)
 library(multcompView)

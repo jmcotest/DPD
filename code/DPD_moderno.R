@@ -2,9 +2,9 @@ rm(list=ls(all=TRUE))
 library(writexl)
 #Generando estructuras de carpetas
 # Eliminar la carpeta salidas y todo su contenido
-if (dir.exists(file.path(".", "salidas"))) {
-  unlink(file.path(".", "salidas"), recursive = TRUE)
-}
+# if (dir.exists(file.path(".", "salidas"))) {
+#   unlink(file.path(".", "salidas"), recursive = TRUE)
+# }
 
 # Crear nuevamente las carpetas
 for (carpeta in c("graficos", "excel", "pdf", "html")) {
@@ -164,6 +164,11 @@ m1 <- MCMCglmm(Rendimiento ~ Semilla + Tratamiento + Semilla * Tratamiento, rand
 #' - $\Delta$DIC > 10: evidencia fuerte a favor de m1.
 #
 
+m0$DIC
+m1$DIC
+delta_DIC <- m0$DIC - m1$DIC
+delta_DIC
+
 # Modelo escogido
 m <-m1
 
@@ -194,8 +199,8 @@ pworst_c<-format(round(pworst,4L), nsmall=4L)
 nombre<-levels(datos_avena[["Interaccion"]])
 factores <- do.call(rbind,strsplit(nombre, " - ", fixed = TRUE))
 ##Otra opcion
-factores <- expand.grid(Tratamiento = unique(datos$Tratamiento), Localidad   = unique(datos$Localidad))
-interaccion<- interaction(factores,sep=" - ")
+# factores <- expand.grid(Tratamiento = unique(datos_avena$Tratamiento), Localidad   = unique(datos_avena$Localidad))
+# interaccion<- interaction(factores,sep=" - ")
 
 pbest
 conjunta<-split(pbest,factores[,1])
@@ -236,7 +241,7 @@ li <- analisis_post_modelo[["lower.HPD"]]
 ls <- analisis_post_modelo[["upper.HPD"]] 
 factor_A <- as.factor(factores[,1])
 factor_B <- as.factor(factores[,2])
-
+num_oro<-(1L+sqrt(5L))/2L
 prefixjpg<-"Bayes_Todo_Semilla_plus_Condicional"
 jpeg(file.path(".","salidas","graficos",paste0(prefixjpg,".jpg")),units="cm",
 height=15L,width=num_oro*15L,res=600L,quality = 100L)
