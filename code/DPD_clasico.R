@@ -180,9 +180,6 @@ df_lsmeans <- as.data.frame(media)
 #######################################################
 # 2.1.4. Prueba de comparacion múltiple     #
 #Opcion 1: Usando la función TukeyHSD
-tukey <- TukeyHSD(aov(m), "Tratamiento")
-tukey
-
 library(multcomp)
 library(multcompView)
 letras <- multcomp::cld(media,adjust = "tukey", Letters = letters, 
@@ -212,7 +209,8 @@ grafica_interaccion(prefixjpg="ANOVA_letras_Todo_Semilla",
                     factor_B_name="Tratamiento",factor_A_name="Semilla",
                     estimate = analisis_post_modelo[["emmean"]],li = analisis_post_modelo[["lower.CL"]], ls = analisis_post_modelo[["upper.CL"]],
                     factor_A = analisis_post_modelo[["Semilla"]],
-                    factor_B=analisis_post_modelo[["Tratamiento"]],letras=analisis_post_modelo[[".group"]])
+                    factor_B=analisis_post_modelo[["Tratamiento"]],letras=analisis_post_modelo[[".group"]],
+                    ylab=expression(Rendimiento~(bushels%.% acre^{-1})))
 
 
 ############################################################################################################
@@ -262,4 +260,6 @@ grafica_interaccion(prefixjpg="ANOVA_letras_Todo_Tratamiento",
                     factor_B_name="Semilla",factor_A_name="Tratamiento",
                     estimate = analisis_post_modelo[["emmean"]],li = analisis_post_modelo[["lower.CL"]], ls = analisis_post_modelo[["upper.CL"]],
                     factor_A = analisis_post_modelo[["Tratamiento"]],
-                    factor_B=analisis_post_modelo[["Semilla"]],letras=analisis_post_modelo[[".group"]])
+                    factor_B=analisis_post_modelo[["Semilla"]],
+                    ylab=expression(Rendimiento~(bushels%.% acre^{-1})),
+                    letras=analisis_post_modelo[[".group"]])
